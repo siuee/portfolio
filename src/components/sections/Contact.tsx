@@ -94,10 +94,6 @@ export default function Contact() {
 
             <ul className="ct-links">
               <li>
-                <span>Phone</span>
-                <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
-              </li>
-              <li>
                 <span>GitHub</span>
                 <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
                   github.com/siuee <i aria-hidden="true">↗</i>

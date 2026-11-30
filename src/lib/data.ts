@@ -84,8 +84,6 @@ export const PROFILE = {
   role: "Full Stack Engineer",
   roles: ["Full Stack Engineer", "AI Developer", "Security Developer"],
   email: "sudipkoiralak20@gmail.com",
-  phone: "(207) 561-0358",
-  phoneHref: "tel:+12075610358",
   location: "Irving, TX",
   resumeSummary:
     "Cybersecurity-trained full-stack software engineer with hands-on experience building secure, scalable systems end-to-end from architecture through deployment. Proven ability to work independently: implementing AES/RSA encryption systems, building file encryption tools, developing autonomous AI agents with OpenClaw, and shipping full-stack applications with Node.js, Next.js, SQL Server, MySQL, and Redis. Runs a personal security homelab covering SIEM/SOC telemetry (Wazuh, ELK, Splunk), Active Directory attack-and-defend scenarios, and malware analysis with YARA detection engineering. Strong foundation in networking, cryptography, and secure system design, currently applied to AI infrastructure, training data quality, and agentic systems. Seeking to bring this combination of security depth and full-stack engineering to a high-scale product team.",
