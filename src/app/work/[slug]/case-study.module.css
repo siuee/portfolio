@@ -1,0 +1,12 @@
+.page{max-width:57rem;margin-inline:auto;padding:clamp(1.5rem,6vw,5rem);color:var(--ink)}
+.page a{text-decoration:underline;text-underline-offset:.22em}
+.header{margin-block:3rem 1.5rem}
+.header h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1;letter-spacing:-.055em;margin-block:.5rem 1rem}
+.kicker{font-family:var(--font-mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.summary{font-size:clamp(1.1rem,2vw,1.4rem);max-width:46rem}
+.section{margin-top:2rem;padding-top:1.25rem;border-top:1px solid currentColor}
+.section h2{font-size:1.35rem;font-weight:650;margin-bottom:.5rem}
+.features{list-style:disc;padding-inline-start:1.3rem}
+.features li,.related li{margin-block:.35rem}
+.links,.related{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
+.links{margin-top:1.5rem}

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PROFILE } from "@/lib/data";
+import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 import "./globals.css";
 
 const sans = localFont({
@@ -28,27 +29,20 @@ const mono = localFont({
   display: "swap",
 });
 
-const title = `${PROFILE.name} Portfolio`;
-const description =
-  "Cybersecurity-trained full-stack software engineer with a personal security homelab (SIEM/SOC, Active Directory, malware analysis) and experience building secure systems end-to-end from architecture through deployment.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ??
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : "http://localhost:3000"),
-  ),
-  title,
-  description,
+  metadataBase: SITE_URL,
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  verification: { google: "e-ENNaXZU19mnBjGO02mkTzBxdnPO7AXjoBtWLP_HIA" },
   authors: [{ name: PROFILE.name }],
   openGraph: {
     type: "website",
-    title,
-    description,
+    siteName: PROFILE.name,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${PROFILE.name}, ${PROFILE.role}` }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: ["/og.jpg"] },
   icons: { icon: "/favicon.svg" },
 };
 

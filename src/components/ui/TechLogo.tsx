@@ -17,7 +17,7 @@ const BRAND: Record<string, Brand> = {
   sqlserver: { src: "/logos/devicon/microsoftsqlserver-original.svg", color: "#CC2927" },
   redis: { src: "/logos/devicon/redis-original.svg", color: "#FF4438" },
   firebase: { src: "/logos/devicon/firebase-original.svg", color: "#FFCA28" },
-  linux: { src: "/logos/devicon/linux-original.svg", color: "#FCC624" },
+  linux: { src: "/logos/devicon/linux-original.webp", color: "#FCC624" },
   redhat: { src: "/logos/devicon/redhat-original.svg", color: "#EE0000" },
   git: { src: "/logos/devicon/git-original.svg", color: "#F05032" },
 };

@@ -128,7 +128,7 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/hero/poster.webp"
           aria-label={`Video: ${PROFILE.name} introducing himself`}
           width={768}

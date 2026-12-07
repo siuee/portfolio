@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PROJECTS, SKILL_BY_ID } from "@/lib/data";
+import { projectPath } from "@/lib/seo";
 import SectionHeading from "../ui/SectionHeading";
 import TechLogo from "../ui/TechLogo";
 import MiniUI from "../ui/MiniUI";
@@ -96,6 +97,13 @@ export default function Work() {
             );
           })}
         </div>
+        <nav aria-label="Project case studies" className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+          {PROJECTS.map((project) => (
+            <a key={project.id} href={projectPath(project)} className="underline underline-offset-4">
+              {project.title}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <style href="work" precedence="default">{`
