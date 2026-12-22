@@ -168,12 +168,59 @@ function OpenClaw() {
   );
 }
 
+function SecurityPreview({ title, rows, summary, labels }: {
+  title: string;
+  rows: [string, string][];
+  summary: string;
+  labels: [string, string][];
+}) {
+  return (
+    <div className="mui-stack">
+      {([{ heading: title, items: rows }, { heading: summary, items: labels }]).map(({ heading, items }) => (
+        <div key={heading} className="mui-card">
+          <p className="mui-k">{heading}</p>
+          {items.map(([label, value]) => (
+            <div key={label} className="mui-row">
+              <span className="mui-score">{label}</span>
+              <span className="mui-score">{value}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SurfaceWatch() {
+  return (
+    <SecurityPreview
+      title="Domain checks"
+      rows={[["DNS", "Reviewed"], ["TLS", "Valid"], ["HTTP headers", "1 finding"]]}
+      summary="Changes since last scan"
+      labels={[["DMARC policy", "Resolved"], ["Missing HSTS", "Reopened"]]}
+    />
+  );
+}
+
+function PurpleLab() {
+  return (
+    <SecurityPreview
+      title="Rule test"
+      rows={[["Synthetic events", "120"], ["Alerts", "8"], ["False positives", "1"]]}
+      summary="Investigation"
+      labels={[["True positives", "7"], ["Export format", "Sigma"]]}
+    />
+  );
+}
+
 const MAP: Record<string, () => React.JSX.Element> = {
   fifa: Fifa,
   encryption: Encryption,
   "secure-auth": SecureAuth,
   "nepal-imports": NepalImports,
   openclaw: OpenClaw,
+  surfacewatch: SurfaceWatch,
+  purplelab: PurpleLab,
 };
 
 export default function MiniUI({ id }: { id: string }) {
