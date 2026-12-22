@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PROFILE } from "@/lib/data";
 import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 import "./globals.css";
+import ViewCounter from "./ViewCounter";
 
 const sans = localFont({
   src: "../fonts/InterTight-Variable.woff2",
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <ViewCounter />
         <Analytics />
         <SpeedInsights />
       </body>
