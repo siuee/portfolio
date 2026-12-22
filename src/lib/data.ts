@@ -88,7 +88,7 @@ export const PROFILE = {
   resumeSummary:
     "Cybersecurity-trained full-stack software engineer with hands-on experience building secure, scalable systems end-to-end from architecture through deployment. Proven ability to work independently: implementing AES/RSA encryption systems, building file encryption tools, developing autonomous AI agents with OpenClaw, and shipping full-stack applications with Node.js, Next.js, SQL Server, MySQL, and Redis. Runs a personal security homelab covering SIEM/SOC telemetry (Wazuh, ELK, Splunk), Active Directory attack-and-defend scenarios, and malware analysis with YARA detection engineering. Strong foundation in networking, cryptography, and secure system design, currently applied to AI infrastructure, training data quality, and agentic systems. Seeking to bring this combination of security depth and full-stack engineering to a high-scale product team.",
   aboutLine:
-    "Independently designed, built, and shipped software projects end-to-end - from architecture through deployment spanning full-stack web applications, security tooling, and AI systems.",
+    "Independently designed, built, and shipped software projects end-to-end - from architecture through deployment spanning full-stack web applications, security tooling, and AI systems. I’m currently preparing for the OSCP+ exam.",
   quote:
     "SIEM/SOC telemetry, Active Directory attack-and-defend, and YARA detection engineering — alongside full-stack systems built end-to-end.",
   github: "https://github.com/siuee",
@@ -403,6 +403,28 @@ export const PROJECTS: Project[] = [
       "Designed and deployed an AI agent using OpenClaw capable of multi-step task execution, tool use, and autonomous decision-making for workflow automation use cases.",
     features: ["Multi-step task execution", "Tool use", "Autonomous decision-making", "Workflow automation"],
     tech: ["openclaw", "python", "llm"],
+  },
+  {
+    id: "surfacewatch",
+    index: "06",
+    title: "SurfaceWatch",
+    kicker: "Attack surface monitoring · In development",
+    description:
+      "Built a Python tool that checks DNS records, TLS certificates and HTTP security headers on authorized domains. The React dashboard shows the evidence behind each finding and compares scans so reviewers can see which issues were fixed and which returned.",
+    features: ["Domain allowlist", "Evidence and remediation steps", "SQLite scan history", "FastAPI and CLI"],
+    tech: ["python", "rest"],
+    github: "https://github.com/siuee/SurfaceWatch",
+  },
+  {
+    id: "purplelab",
+    index: "07",
+    title: "PURPLELAB",
+    kicker: "Detection engineering · In development",
+    description:
+      "Built a lab where learners write detection rules and test them against labeled, synthetic Sysmon events. They can investigate false positives, see which MITRE ATT&CK techniques their rules cover and export the rules in Sigma format.",
+    features: ["Scenario builder", "Repeatable simulations", "Alert investigation", "Sigma export"],
+    tech: ["javascript", "log-analysis", "mitre"],
+    github: "https://github.com/siuee/purplelab",
   },
 ];
 
