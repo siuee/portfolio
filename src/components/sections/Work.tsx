@@ -20,7 +20,7 @@ export default function Work() {
           </p>
         </div>
 
-        <div className="wk-panels rv">
+        <div className="wk-panels rv" style={{ "--closed": PROJECTS.length - 1 } as React.CSSProperties}>
           {PROJECTS.map((p, i) => {
             const isOpen = i === open;
             return (
@@ -109,9 +109,9 @@ export default function Work() {
       <style href="work" precedence="default">{`
         .wk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
         .wk-count{font-family:var(--font-mono);font-size:12px;color:var(--mute)}
-        .wk-panels{display:flex;gap:10px;height:min(78svh,600px);margin-top:48px}
-        .wk-panel{position:relative;flex:1 1 0;min-width:64px;border-radius:26px;background:var(--card);box-shadow:var(--hair);overflow:hidden;transition:flex-grow .9s var(--ease),box-shadow .6s var(--ease)}
-        .wk-panel.is-open{flex-grow:8;box-shadow:var(--hair),var(--lift)}
+        .wk-panels{container-type:inline-size;--rail:clamp(54px,4.5vw,66px);--gap:10px;display:flex;gap:var(--gap);margin-top:48px}
+        .wk-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);flex:0 0 var(--rail);min-width:0;border-radius:26px;background:var(--card);box-shadow:var(--hair);overflow:hidden;transition:flex-grow .9s var(--ease),box-shadow .6s var(--ease)}
+        .wk-panel.is-open{flex-grow:1;box-shadow:var(--hair),var(--lift)}
         .wk-panel:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink),var(--lift)}
 
         .wk-spine{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;border-radius:inherit;transition:opacity .4s var(--ease)}
@@ -122,10 +122,12 @@ export default function Work() {
         .wk-plus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(13,13,13,.2);font-size:18px;font-weight:300;line-height:1;transition:transform .6s var(--ease),background-color .4s,color .4s}
         .wk-spine:hover .wk-plus{transform:rotate(90deg);background:var(--ink);color:#fff}
 
-        .wk-body{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+        /* Keep every panel at its final content width during the reveal.
+           The tallest project sets the shared height without a nested scroll area. */
+        .wk-body{display:grid;width:calc(100cqw - var(--closed) * (var(--rail) + var(--gap)));opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
         .wk-panel.is-open .wk-body{opacity:1;visibility:visible;transition:opacity .7s var(--ease) .25s,visibility 0s}
-        .wk-body-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;height:100%;min-width:760px;padding:30px}
-        .wk-info{display:flex;flex-direction:column;min-width:0;overflow:auto}
+        .wk-body-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,2cqw,28px);padding:clamp(20px,2.25cqw,30px);min-width:0}
+        .wk-info{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
         .wk-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
         .wk-kicker b{color:var(--ink);font-weight:500;margin-right:8px}
         .wk-title{margin-top:14px;font-weight:700;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em;line-height:1.02}
@@ -139,11 +141,7 @@ export default function Work() {
         .wk-visual{min-width:0;clip-path:inset(0 0 0 100% round 20px);transition:clip-path 1.1s var(--ease)}
         .wk-panel.is-open .wk-visual{clip-path:inset(0 0 0 0 round 20px);transition-delay:.3s}
 
-        @media (max-width: 1199px) and (min-width: 900px){
-          .wk-body-in{grid-template-columns:minmax(0,1fr);min-width:560px}
-          .wk-visual{display:none}
-        }
-        @media (max-width: 899px){
+        @media (width < 1150px){
           .wk-panels{flex-direction:column;height:auto;gap:8px}
           .wk-panel{flex:none;display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .8s var(--ease),box-shadow .6s var(--ease)}
           .wk-panel.is-open{grid-template-rows:auto 1fr}
@@ -151,13 +149,20 @@ export default function Work() {
           .wk-panel.is-open .wk-spine{opacity:1;pointer-events:auto}
           .wk-spine-t{writing-mode:horizontal-tb;transform:none;flex:1;max-height:none;font-size:16px}
           .wk-panel.is-open .wk-plus{transform:rotate(45deg);background:var(--ink);color:#fff}
-          .wk-body{position:relative;inset:auto;min-height:0;overflow:hidden}
-          .wk-body-in{grid-template-columns:minmax(0,1fr);min-width:0;padding:0 18px 20px;height:auto}
+          .wk-body{display:block;width:100%;min-height:0;overflow:hidden}
+          .wk-body-in{padding:0 18px 20px}
           .wk-kicker{display:none}
           .wk-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-          .wk-visual{height:auto}
+        }
+        @media (width < 740px){
+          .wk-body-in{grid-template-columns:minmax(0,1fr)}
           .wk-visual .mui{height:auto}
           .wk-feats{grid-template-columns:minmax(0,1fr)}
+        }
+        @media (max-width:380px){
+          .wk-visual .mui{padding-inline:10px}
+          .wk-visual .mui-card{padding-inline:10px}
+          .wk-visual .mui-split{flex-direction:column}
         }
       `}</style>
     </section>
