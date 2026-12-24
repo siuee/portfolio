@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import App from "@/components/App";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from "@/lib/seo";
-import { jsonLd, person } from "@/lib/structured-data";
+import { jsonLd, person, website } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -18,11 +18,17 @@ export const metadata: Metadata = {
 export default function Page() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    name: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    url: new URL("/", SITE_URL).href,
-    mainEntity: person,
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        name: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+        url: new URL("/", SITE_URL).href,
+        mainEntity: person,
+        isPartOf: { "@id": website["@id"] },
+      },
+      website,
+    ],
   };
 
   return (

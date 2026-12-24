@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   verification: { google: "e-ENNaXZU19mnBjGO02mkTzBxdnPO7AXjoBtWLP_HIA" },
   authors: [{ name: PROFILE.name }],
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: {
     type: "website",
     siteName: PROFILE.name,

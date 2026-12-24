@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROFILE, PROJECTS, SKILL_BY_ID } from "@/lib/data";
-import { projectPath, projectSlug, SITE_URL } from "@/lib/seo";
-import { jsonLd, person } from "@/lib/structured-data";
+import { projectMeta, projectPath, projectSlug } from "@/lib/seo";
+import { jsonLd, projectSchema } from "@/lib/structured-data";
 import styles from "./case-study.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,8 +23,7 @@ async function getProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject(params);
-  const title = `${project.title} | ${PROFILE.name}`;
-  const description = project.description.split(/\. /, 1)[0].replace(/\.$/, "") + ".";
+  const { title, description } = projectMeta(project);
   const image = { url: "/og.jpg", width: 1200, height: 630, alt: "Sudip Koirala’s engineering portfolio" };
 
   return {
@@ -45,19 +44,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.title,
-    url: new URL(projectPath(project), SITE_URL).href,
-    description: project.description,
-    author: person,
-  };
   const related = PROJECTS.filter((item) => item.id !== project.id);
 
   return (
     <main className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(projectSchema(project)) }} />
       <nav aria-label="Portfolio">
         <Link href="/#work">← All portfolio projects</Link>
       </nav>
@@ -74,6 +65,12 @@ export default async function ProjectPage({ params }: Props) {
             {project.features.map((feature) => <li key={feature}>{feature}</li>)}
           </ul>
         </section>
+        {project.caseStudy?.map(({ heading, text }) => (
+          <section key={heading} className={styles.section}>
+            <h2>{heading}</h2>
+            <p className={styles.prose}>{text}</p>
+          </section>
+        ))}
         <section className={styles.section}>
           <h2>Technologies</h2>
           <p>{project.tech.map((id) => SKILL_BY_ID[id].name).join(" · ")}</p>
