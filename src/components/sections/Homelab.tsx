@@ -7,7 +7,6 @@ import TechLogo from "../ui/TechLogo";
 
 export default function Homelab() {
   const [active, setActive] = useState(0);
-  const lab = HOMELABS[active];
 
   return (
     <section id="homelab" className="section homelab" aria-labelledby="homelab-title" tabIndex={-1}>
@@ -43,31 +42,36 @@ export default function Homelab() {
             </span>
           </div>
 
-          <article
-            id={`hl-panel-${lab.id}`}
-            role="tabpanel"
-            aria-labelledby={`hl-tab-${lab.id}`}
-            className="hl-panel card"
-          >
-            <p className="hl-kicker">
-              <b>{lab.index}</b> Security Homelab Experience
-            </p>
-            <h3 className="hl-title">{lab.title}</h3>
-            <ul className="hl-list">
-              {lab.highlights.map((h) => (
-                <li key={h.slice(0, 48)}>{h}</li>
-              ))}
-            </ul>
-            <p className="hl-tech-label">Tech</p>
-            <ul className="hl-tech">
-              {lab.tech.map((t) => (
-                <li key={t.id} className="chip">
-                  <TechLogo name={t.logo} size={15} />
-                  {t.name}
-                </li>
-              ))}
-            </ul>
-          </article>
+          {/* Every panel is in the HTML so search engines and find-in-page can reach all the labs. */}
+          {HOMELABS.map((lab, i) => (
+            <div
+              key={lab.id}
+              hidden={i !== active}
+              id={`hl-panel-${lab.id}`}
+              role="tabpanel"
+              aria-labelledby={`hl-tab-${lab.id}`}
+              className="hl-panel card"
+            >
+              <p className="hl-kicker">
+                <b>{lab.index}</b> Security Homelab Experience
+              </p>
+              <h3 className="hl-title">{lab.title}</h3>
+              <ul className="hl-list">
+                {lab.highlights.map((h) => (
+                  <li key={h.slice(0, 48)}>{h}</li>
+                ))}
+              </ul>
+              <p className="hl-tech-label">Tech</p>
+              <ul className="hl-tech">
+                {lab.tech.map((t) => (
+                  <li key={t.id} className="chip">
+                    <TechLogo name={t.logo} size={15} />
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -84,6 +88,7 @@ export default function Homelab() {
         .hl-unit-t{font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
         .hl-rack-foot{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-align:center;color:var(--mute)}
 
+        .hl-panel[hidden]{display:none}
         .hl-panel{padding:clamp(24px,3vw,32px);border-radius:28px;box-shadow:var(--hair),var(--lift);animation:hlIn .7s var(--ease) both}
         @keyframes hlIn{from{opacity:0;transform:translateY(12px)}}
         .hl-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}

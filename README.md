@@ -36,6 +36,12 @@ npm run build && node scripts/qa.mjs --serve   # screenshots + behaviour checks 
 
 After that, every push to `main` deploys to production and every other branch gets a preview URL.
 
+## Search and AI discovery
+
+- Titles, descriptions and case-study slugs live in `src/lib/seo.ts`; JSON-LD is built in `src/lib/structured-data.ts`.
+- `/sitemap.xml`, `/robots.txt` and `/llms.txt` are generated from `src/lib/data.ts`, so a new project appears in all of them.
+- Keep structured data to facts that are visible on the page.
+
 ## Sections
 
 | # | Section | Component | Signature motion |

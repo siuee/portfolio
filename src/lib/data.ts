@@ -1,6 +1,7 @@
 /**
  * Single source of truth for every piece of text on the site.
- * All content is taken from the resume (public/resume.pdf), including hyperlinks.
+ * Content is taken from the resume (public/resume.pdf), including hyperlinks.
+ * `caseStudy` text comes from each project's public GitHub repository.
  */
 
 export type NavItem = { id: string; label: string };
@@ -46,6 +47,8 @@ export type Project = {
   description: string;
   features: string[];
   tech: string[];
+  /** longer notes for the /work page, only where a public repository backs them up */
+  caseStudy?: { heading: string; text: string }[];
   github?: string;
   live?: string;
 };
@@ -359,6 +362,20 @@ export const PROJECTS: Project[] = [
       "Per-player stat tracking",
     ],
     tech: ["nodejs", "firebase"],
+    caseStudy: [
+      {
+        heading: "How it works",
+        text: "The app is for running FIFA tournaments with friends. You create a card for each player, choose 1v1 or 2v2, and the app generates the fixtures. Before each match it shows a preview styled like a football broadcast. Odds move with player and team form, and bets settle automatically once a result is in. Goals and assists feed the per-player stats and the Ballon d'Or rankings.",
+      },
+      {
+        heading: "Architecture",
+        text: "The interface is a React app built with Vite and styled with Tailwind CSS. Firebase provides the Firestore database, authentication and file storage, and the site is hosted on Vercel.",
+      },
+      {
+        heading: "What I changed for security",
+        text: "Early versions protected deletes with a password that was checked in the browser. That was not safe, so I moved the admin to Firebase Authentication with public sign-up turned off, and put the checks into Firestore and Storage security rules instead of client code.",
+      },
+    ],
     github: "https://github.com/siuee/Tournament",
     live: "https://tournament-orcin.vercel.app",
   },
@@ -391,6 +408,16 @@ export const PROJECTS: Project[] = [
       "Built a data-driven platform analyzing import expenditure across product categories in Nepal, with actionable agricultural insights (cultivation guidance, recommended growing locations) to reduce import dependency - combining economic data visualization with policy-relevant recommendations.",
     features: ["Import expenditure by category", "Economic data visualization", "Cultivation guidance", "Recommended growing locations", "Policy-relevant recommendations"],
     tech: ["nextjs", "vercel"],
+    caseStudy: [
+      {
+        heading: "The question behind it",
+        text: "Nepal imports many products that can be grown at home. The site shows how much is spent on individual imported items, then explains how to grow them and which places suit them.",
+      },
+      {
+        heading: "How it works",
+        text: "It is a Next.js app with a page for each product and for all 77 districts. Server routes supply Kalimati market prices, weather and exchange rates, and a daily scheduled job refreshes the prices, with snapshots kept in Redis when it is configured.",
+      },
+    ],
     github: "https://github.com/siuee/nepalImports",
     live: "https://nepal-imports.vercel.app",
   },
@@ -413,6 +440,20 @@ export const PROJECTS: Project[] = [
       "Built a Python tool that checks DNS records, TLS certificates and HTTP security headers on authorized domains. The React dashboard shows the evidence behind each finding and compares scans so reviewers can see which issues were fixed and which returned.",
     features: ["Domain allowlist", "Evidence and remediation steps", "SQLite scan history", "FastAPI and CLI"],
     tech: ["python", "rest"],
+    caseStudy: [
+      {
+        heading: "What it checks",
+        text: "SurfaceWatch maps the public footprint of a domain: DNS records with SPF and DMARC posture, subdomains from certificate transparency logs, TLS certificates, security headers, cookies, CORS, exposed files such as .git and .env, and optional ports. Each finding carries evidence, impact, remediation and a confidence label, and the scan gets a 0 to 100 risk score with an A to F grade.",
+      },
+      {
+        heading: "Safe by default",
+        text: "Nothing can be scanned until its domain is on an allowlist, and every scan needs explicit confirmation that you are authorized. Live connections are pinned to validated public IP addresses. A deliberately vulnerable practice lab runs on your own machine, so you can try every check without touching anyone else's systems.",
+      },
+      {
+        heading: "Architecture",
+        text: "A Python and FastAPI backend stores each scan in SQLite and tracks findings as open, resolved or reopened. You can use it from a React dashboard with live progress, a command line tool or a REST API, and export reports as JSON, Markdown or HTML.",
+      },
+    ],
     github: "https://github.com/siuee/SurfaceWatch",
   },
   {
@@ -424,6 +465,20 @@ export const PROJECTS: Project[] = [
       "Built a lab where learners write detection rules and test them against labeled, synthetic Sysmon events. They can investigate false positives, see which MITRE ATT&CK techniques their rules cover and export the rules in Sigma format.",
     features: ["Scenario builder", "Repeatable simulations", "Alert investigation", "Sigma export"],
     tech: ["javascript", "log-analysis", "mitre"],
+    caseStudy: [
+      {
+        heading: "How it works",
+        text: "You build a fictional adversary scenario from cards, and a seeded simulator turns it into Sysmon-like events. The same scenario and seed always give the same events, so a rule can be tested again and compared fairly. A visual builder creates the rules with AND, OR and NOT groups, and test results show true and false positives, precision, recall and F1.",
+      },
+      {
+        heading: "From alert to report",
+        text: "Each alert shows which conditions fired, the exact event and a same-host timeline. Alerts can be grouped into cases with an evidence graph, and a coverage matrix shows which techniques were detected, missed or not tested. Rules export to a documented subset of Sigma that is checked with pySigma.",
+      },
+      {
+        heading: "Safety model",
+        text: "Nothing in the lab executes anything: cards are descriptions, not commands, and the page makes no network requests. It runs as a single web page or as a desktop app, and you can import your own exported Sysmon logs read-only.",
+      },
+    ],
     github: "https://github.com/siuee/purplelab",
   },
 ];

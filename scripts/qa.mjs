@@ -156,7 +156,7 @@ for (const vp of [
     // skills inspector follows hover; filter dims
     await page.locator("#skills").scrollIntoViewIfNeeded();
     await page.locator(".sk-tile").nth(13).hover();
-    await page.locator(".sk-chip", { hasText: "Security" }).click();
+    await page.locator(".sk-chip", { hasText: /^Security\s*\d/ }).click();
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${OUT}/desktop-skills-filter.png` });
     check("desktop: skills filter dims tiles", (await page.locator(".sk-tile.is-dim").count()) > 0);
