@@ -1,5 +1,5 @@
 import { HOMELABS, PROFILE, PROJECTS } from "@/lib/data";
-import { HOME_DESCRIPTION, projectMeta, projectPath, SITE_URL } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOMELAB_PATH, projectMeta, projectPath, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -17,7 +17,7 @@ export function GET() {
     "",
     "## Security homelab",
     "",
-    ...HOMELABS.map((h) => `- [${h.title}](${url("/#homelab")}): ${h.highlights[0]}`),
+    ...HOMELABS.map((h) => `- [${h.title}](${url(`${HOMELAB_PATH}#${h.id}`)}): ${h.highlights[0]}`),
     "",
     "## Profile",
     "",

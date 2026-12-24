@@ -7,6 +7,13 @@ export const HOME_TITLE = `${PROFILE.name} | Full-Stack Engineer & Cybersecurity
 export const HOME_DESCRIPTION =
   "Sudip Koirala is a full-stack engineer in Irving, Texas, building web apps, security tools and AI automation. See his projects and security homelab.";
 
+export const HOMELAB_PATH = "/homelab";
+export const HOMELAB_META = {
+  title: `Cybersecurity Homelab: SIEM, AD, Malware | ${PROFILE.name}`,
+  description:
+    "A cybersecurity homelab with Wazuh, Splunk and ELK, a GOAD Active Directory range and a malware analysis lab, plus log clues for four common AD attacks.",
+};
+
 const slugs: Record<string, string> = {
   fifa: "fifa-tournament-manager",
   encryption: "file-encryption-tool",

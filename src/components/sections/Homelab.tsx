@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { HOMELABS } from "@/lib/data";
+import { HOMELAB_PATH } from "@/lib/seo";
 import SectionHeading from "../ui/SectionHeading";
 import TechLogo from "../ui/TechLogo";
 
@@ -73,6 +75,9 @@ export default function Homelab() {
             </div>
           ))}
         </div>
+        <p className="hl-more">
+          <Link href={HOMELAB_PATH}>See the full homelab write-up, with Active Directory detection notes</Link>
+        </p>
       </div>
 
       <style href="homelab" precedence="default">{`
@@ -88,6 +93,8 @@ export default function Homelab() {
         .hl-unit-t{font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
         .hl-rack-foot{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-align:center;color:var(--mute)}
 
+        .hl-more{margin-top:24px;font-size:14.5px}
+        .hl-more a{text-decoration:underline;text-underline-offset:.22em}
         .hl-panel[hidden]{display:none}
         .hl-panel{padding:clamp(24px,3vw,32px);border-radius:28px;box-shadow:var(--hair),var(--lift);animation:hlIn .7s var(--ease) both}
         @keyframes hlIn{from{opacity:0;transform:translateY(12px)}}

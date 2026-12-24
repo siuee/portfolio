@@ -343,6 +343,43 @@ export const HOMELABS: Homelab[] = [
   },
 ];
 
+/** General reference shown on /homelab. Event IDs are from the Windows Security log. */
+export const AD_TECHNIQUES = [
+  {
+    id: "T1558.003",
+    name: "Kerberoasting",
+    href: "https://attack.mitre.org/techniques/T1558/003/",
+    what: "Any domain user can request a service ticket and try to crack the service account's password offline.",
+    logs: "Look for event 4769 with RC4 encryption (0x17), or one account requesting many service tickets in a short time.",
+  },
+  {
+    id: "T1558.004",
+    name: "AS-REP roasting",
+    href: "https://attack.mitre.org/techniques/T1558/004/",
+    what: "Accounts that don't require Kerberos pre-authentication return data that can be cracked offline.",
+    logs: "Look for event 4768 with pre-authentication type 0, and fix the account setting that allows it.",
+  },
+  {
+    id: "T1110.003",
+    name: "Password spraying",
+    href: "https://attack.mitre.org/techniques/T1110/003/",
+    what: "One common password is tried against many accounts to avoid lockouts.",
+    logs: "Look for failures (events 4625 and 4771) across many accounts from a single source.",
+  },
+  {
+    id: "T1557.001",
+    name: "NTLM relay",
+    href: "https://attack.mitre.org/techniques/T1557/001/",
+    what: "An attacker forwards a captured authentication attempt to another machine.",
+    logs: "Look for NTLM network logons (event 4624, type 3) whose source address does not match the named workstation. SMB signing blocks relaying to SMB.",
+  },
+];
+
+export const HOMELAB_LINKS = {
+  projects: ["purplelab", "surfacewatch"],
+  x64dbg: "https://siuee.github.io/x64dbg-tutorial-to-understand-packers/",
+};
+
 export const PROJECTS: Project[] = [
   {
     id: "fifa",

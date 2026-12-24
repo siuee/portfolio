@@ -1,5 +1,5 @@
 import { EDUCATION, PROFILE, SKILLS, type Project } from "./data";
-import { projectMeta, projectPath, SITE_URL } from "./seo";
+import { HOMELAB_META, HOMELAB_PATH, projectMeta, projectPath, SITE_URL } from "./seo";
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 
@@ -48,6 +48,34 @@ export function projectSchema(project: Project) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: PROFILE.name, item: abs("/") },
           { "@type": "ListItem", position: 2, name: project.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function homelabSchema() {
+  const url = abs(HOMELAB_PATH);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${url}#article`,
+        headline: "Cybersecurity homelab",
+        url,
+        mainEntityOfPage: url,
+        description: HOMELAB_META.description,
+        image: abs("/og.jpg"),
+        inLanguage: "en",
+        author: person,
+        isPartOf: website,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: PROFILE.name, item: abs("/") },
+          { "@type": "ListItem", position: 2, name: "Cybersecurity homelab", item: url },
         ],
       },
     ],
