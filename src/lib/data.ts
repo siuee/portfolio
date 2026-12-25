@@ -375,6 +375,14 @@ export const AD_TECHNIQUES = [
   },
 ];
 
+/** Example search shown on /homelab. */
+export const KERBEROAST_SPL = `index=wineventlog EventCode=4769 Ticket_Encryption_Type=0x17
+  Service_Name!="*$" Service_Name!="krbtgt"
+| bin _time span=10m
+| stats dc(Service_Name) AS services values(Service_Name) AS names
+    BY _time Account_Name Client_Address
+| where services >= 3`;
+
 export const HOMELAB_LINKS = {
   projects: ["purplelab", "surfacewatch"],
   x64dbg: "https://siuee.github.io/x64dbg-tutorial-to-understand-packers/",
