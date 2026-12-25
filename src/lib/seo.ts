@@ -3,15 +3,15 @@ import { PROFILE, type Project } from "./data";
 export const SITE_URL = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-tan-three-15.vercel.app",
 );
-export const HOME_TITLE = `${PROFILE.name} | Full-Stack Engineer & Cybersecurity`;
+export const HOME_TITLE = `${PROFILE.name} | Cybersecurity & Full-Stack Portfolio`;
 export const HOME_DESCRIPTION =
-  "Sudip Koirala is a full-stack engineer in Irving, Texas, building web apps, security tools and AI automation. See his projects and security homelab.";
+  "Cybersecurity portfolio of Sudip Koirala, a full-stack engineer in Irving, Texas: security tools, web apps, AI automation and a SOC and AD homelab.";
 
 export const HOMELAB_PATH = "/homelab";
 export const HOMELAB_META = {
-  title: `Cybersecurity Homelab: SIEM, AD, Malware | ${PROFILE.name}`,
+  title: `Cybersecurity Homelab Projects: SOC & AD | ${PROFILE.name}`,
   description:
-    "A cybersecurity homelab with Wazuh, Splunk and ELK, a GOAD Active Directory range and a malware analysis lab, plus log clues for four common AD attacks.",
+    "Cybersecurity homelab projects: a SOC home lab with Wazuh, Splunk and ELK, a GOAD Active Directory lab, malware analysis and a Kerberoasting detection.",
 };
 
 const slugs: Record<string, string> = {

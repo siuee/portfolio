@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AD_TECHNIQUES, HOMELAB_LINKS, HOMELABS, PROFILE, PROJECTS } from "@/lib/data";
+import { AD_TECHNIQUES, HOMELAB_LINKS, HOMELABS, KERBEROAST_SPL, PROFILE, PROJECTS } from "@/lib/data";
 import { HOMELAB_META, HOMELAB_PATH, projectPath } from "@/lib/seo";
 import { homelabSchema, jsonLd } from "@/lib/structured-data";
 import styles from "../work/[slug]/case-study.module.css";
@@ -28,12 +28,12 @@ export default function HomelabPage() {
       <article>
         <header className={styles.header}>
           <p className={styles.kicker}>Security homelab</p>
-          <h1>Cybersecurity homelab</h1>
+          <h1>Cybersecurity homelab projects</h1>
           <p>By <Link href="/#about">{PROFILE.name}</Link></p>
         </header>
         <p className={styles.summary}>
-          Three connected labs for practicing attack and defense: a SIEM and SOC lab, an Active Directory range and an
-          isolated malware analysis environment. Logs from the Active Directory range feed the SIEM, so each attack can be
+          Three connected labs for practicing attack and defense: a SOC home lab with Wazuh, Splunk and ELK, an Active
+          Directory home lab built on GOAD, and an isolated malware analysis lab. Logs from the Active Directory range feed the SIEM, so each attack can be
           turned into a detection.
         </p>
         {HOMELABS.map((lab) => (
@@ -59,6 +59,19 @@ export default function HomelabPage() {
               </li>
             ))}
           </ul>
+        </section>
+        <section className={styles.section}>
+          <h2>Example: Kerberoasting detection in Splunk</h2>
+          <p className={styles.prose}>
+            A starting search for the first technique above. It counts service tickets that used RC4 encryption, by account
+            and source, and ignores computer accounts. It is an example, not a finished rule: change the index and field
+            names to match your data, then set the threshold from your own baseline.
+          </p>
+          <pre className={styles.code} tabIndex={0} aria-label="Splunk search for Kerberoasting"><code>{KERBEROAST_SPL}</code></pre>
+          <p className={styles.prose}>
+            A service that still depends on RC4 will also match, so check whether the account normally uses that service
+            before treating a result as an attack.
+          </p>
         </section>
       </article>
       <nav aria-label="Related work" className={styles.section}>

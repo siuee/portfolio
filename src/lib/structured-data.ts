@@ -62,7 +62,7 @@ export function homelabSchema() {
       {
         "@type": "TechArticle",
         "@id": `${url}#article`,
-        headline: "Cybersecurity homelab",
+        headline: "Cybersecurity homelab projects",
         url,
         mainEntityOfPage: url,
         description: HOMELAB_META.description,

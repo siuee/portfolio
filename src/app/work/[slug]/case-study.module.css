@@ -11,3 +11,4 @@
 .features li,.related li{margin-block:.35rem}
 .links,.related{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
 .links{margin-top:1.5rem}
+.code{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;margin-block:1rem;padding:1rem;overflow-x:auto;border:1px solid currentColor;border-radius:.75rem;font-family:var(--font-mono);font-size:.85rem;line-height:1.6}
